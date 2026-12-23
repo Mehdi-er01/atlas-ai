@@ -27,8 +27,9 @@ ENV/
 .DS_Store
 Thumbs.db
 
-# CodeGraph local index
-.codegraph/
+# Local agent tooling state (CodeGraph index symlink, opencode/omo state)
+.codegraph
+.omo/
 
 # SQLite databases
 *.db
