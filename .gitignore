@@ -1,37 +1,36 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-.Python
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
+# Preserve-first allowlist: ignore everything at the repository root by default.
+/*
+!.gitignore
+!.env.example
+!README.md
+!ARCHITECTURE.md
+!requirements.txt
+!app.py
+!data/
+!src/
+!prompts/
+!notebooks/
+!tests/
+!docs/
 
-# Virtual environments
-.venv/
-venv/
-env/
-ENV/
-
-# Environment variables / secrets
+# Secrets and local environment files
 .env
 .env.*
 !.env.example
 .streamlit/secrets.toml
 
-# IDE / OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+# Python caches and test artifacts
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
 
-# Local agent tooling state (CodeGraph index symlink, opencode/omo state)
-.codegraph
-.omo/
-
-# SQLite databases
+# Databases
 *.db
 *.sqlite
 *.sqlite3
@@ -39,17 +38,15 @@ Thumbs.db
 *.db-wal
 *.db-shm
 
-# MLflow
+# MLflow and experiment outputs
 mlruns/
+wandb/
+checkpoints/
+outputs/
 
-# FAISS indexes and vector stores
+# Vector indexes and model weights
 *.faiss
 *.index
-data/faiss/
-data/rag_indices/
-data/vectorstores/
-
-# Model weights and checkpoints
 *.bin
 *.safetensors
 *.onnx
@@ -58,21 +55,8 @@ data/vectorstores/
 *.ckpt
 *.gguf
 *.ggml
-checkpoints/
-runs/
-outputs/
-wandb/
-
-# Caches
-.cache/
-.torch/
-.huggingface/
 
 # Logs and temporary files
 *.log
-tmp/
-temp/
 *.tmp
 
-# Notebooks checkpoints
-.ipynb_checkpoints/
